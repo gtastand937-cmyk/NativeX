@@ -45,7 +45,7 @@ jobs:
             "platforms;android-36" \
             "build-tools;36.1.0"
 
-      - name: Install Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
@@ -57,11 +57,36 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Verify Gradle
+      - name: Create Debug Keystore
+        run: |
+          keytool -genkeypair \
+            -v \
+            -keystore "$GITHUB_WORKSPACE/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Verify Debug Keystore
+        run: |
+          ls -lh "$GITHUB_WORKSPACE/debug.keystore"
+          keytool -list \
+            -keystore "$GITHUB_WORKSPACE/debug.keystore" \
+            -storepass android
+
+      - name: Check Gradle
         run: ./gradlew --version
 
       - name: Build NativeX Debug APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify APK
+        run: |
+          ls -lh app/build/outputs/apk/debug/
+          find app/build/outputs/apk/debug -name "*.apk" -type f -print
 
       - name: Upload NativeX APK
         uses: actions/upload-artifact@v4
