@@ -1,0 +1,6 @@
+{
+  "name": "Universal APK Builder",
+  "description": "Import source code, web projects, scripts, APIs, and archives, convert them into Android projects, and compile real signed APKs via Gradle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

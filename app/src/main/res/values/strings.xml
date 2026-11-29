@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Universal APK Builder</string>
+    <string name="app_tagline">Convert Almost Any Supported Source Code or Project into a Real, Installable Android APK.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_convert">Convert</string>
+    <string name="nav_build">Build</string>
+    <string name="nav_apks">APKs</string>
+    <string name="nav_settings">Settings</string>
+</resources>

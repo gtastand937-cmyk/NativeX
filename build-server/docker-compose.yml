@@ -1,0 +1,18 @@
+services:
+  uab-build-server:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - PORT=8787
+      - BUILD_SERVER_TOKEN=${BUILD_SERVER_TOKEN:-}
+      - ANDROID_HOME=/opt/android-sdk
+      - ANDROID_NDK_HOME=/opt/android-sdk/ndk/27.2.12479018
+    volumes:
+      - gradle_cache:/home/builder/.gradle
+      - build_storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  gradle_cache:
+  build_storage:
