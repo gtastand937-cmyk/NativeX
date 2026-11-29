@@ -27,17 +27,21 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK components
+      - name: Accept Android SDK licenses
         run: |
-          sdkmanager "platform-tools"
-          sdkmanager "platforms;android-36"
-          sdkmanager "build-tools;36.1.0"
-          yes | sdkmanager --licenses || true
+          yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.1.0"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Verify Gradle
+      - name: Check Gradle
         run: ./gradlew --version
 
       - name: Build NativeX Debug APK
